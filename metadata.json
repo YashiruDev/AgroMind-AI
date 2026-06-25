@@ -1,0 +1,6 @@
+{
+  "name": "AgroMind AI",
+  "description": "An advanced smart farming assistant designed for Sri Lankan farmers with multilingual support.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
