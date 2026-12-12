@@ -1,20 +1,56 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://ai.google.dev/static/site-assets/images/share-ais-513315318.png" />
-</div>
+# AgroMind AI
 
-# Run and deploy your AI Studio app
+A multilingual (Sinhala / Tamil / English) smart-farming assistant for Sri Lankan farmers. Farmers describe a crop problem and receive a short, practical, mobile-card-style diagnosis with step-by-step, organic-first recommendations.
 
-This contains everything you need to run your app locally.
+> **Project type:** personal development project (AI-assisted prototype). Not a production deployment.
 
-View your app in AI Studio: https://ai.studio/apps/030b2437-3499-4acf-a692-72533b92cd89
+## Features
 
-## Run Locally
+- Chat interface that returns structured "AgroMind Card" responses (problem, status, analysis, recommended steps).
+- Language selection with simple-language response rules per language.
+- Server-side Gemini integration: the API key never reaches the browser.
+- React 19 + Vite front end served by an Express (TypeScript) server.
 
-**Prerequisites:**  Node.js
+## Architecture
 
+```
+Browser (React + Tailwind)  --POST-->  Express server (server.ts)  -->  Gemini API
+        src/App.tsx                    holds GEMINI_API_KEY (env)
+```
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+| Path | Purpose |
+|------|---------|
+| `server.ts` | Express API, system prompt, structured-output schema, Vite dev middleware |
+| `src/App.tsx` | Chat UI and card rendering |
+| `src/types.ts` | Shared TypeScript types for cards and messages |
+
+## Getting started
+
+Requirements: Node.js 20+ and a Gemini API key.
+
+```bash
+npm install
+cp .env.example .env.local   # then set GEMINI_API_KEY
+npm run dev                  # http://localhost:3000
+```
+
+| Command | Description |
+|---------|-------------|
+| `npm run dev` | Start server with Vite middleware |
+| `npm run lint` | Type-check (`tsc --noEmit`) |
+| `npm run build` | Build client and bundle server into `dist/` |
+| `npm start` | Run the production bundle |
+
+## Security
+
+The API key is read from `GEMINI_API_KEY` on the server only. See [SECURITY.md](SECURITY.md).
+
+## Limitations / roadmap
+
+- No automated tests yet; CI runs type-check and build.
+- No authentication or rate limiting on the API route.
+- Advice is AI-generated and should not replace local agricultural-officer guidance.
+
+## License
+
+MIT - see [LICENSE](LICENSE).
